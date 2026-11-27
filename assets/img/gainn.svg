@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9dc"/><stop offset="0.55" stop-color="#fbd3c2"/><stop offset="1" stop-color="#e8e4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <g transform="translate(400 270)" fill="none" stroke="#c2410c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M-150 -10 h300 a150 150 0 0 1 -300 0 z" fill="#fff7f2"/>
+    <path d="M-60 -40 q-15 -40 0 -80"/><path d="M0 -40 q-15 -40 0 -80"/><path d="M60 -40 q-15 -40 0 -80"/>
+    <path d="M-90 150 h180"/>
+  </g>
+  <text x="400" y="500" text-anchor="middle" font-family="-apple-system, 'Apple SD Gothic Neo', sans-serif" font-size="40" font-weight="700" fill="#7c2d12">가인식당 · Gainn</text>
+</svg>
