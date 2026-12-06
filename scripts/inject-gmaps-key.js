@@ -10,7 +10,8 @@ const pw = process.env.SITE_PASSWORD || '', key = (process.env.GMAPS_KEY || '').
 let html = fs.readFileSync(src, 'utf8');
 
 if (!key || !pw) {
-  console.log('::warning::GMAPS_KEY 또는 SITE_PASSWORD가 없어 구글 지도 키 없이 배포합니다.');
+  const miss = [!key && 'GMAPS_KEY', !pw && 'SITE_PASSWORD'].filter(Boolean).join(', ');
+  console.log('::warning::Secret ' + miss + ' 을(를) 찾지 못해 구글 지도 키 없이 배포합니다. Settings > Secrets and variables > Actions의 Secrets 탭(Repository secrets)에 정확한 이름으로 있는지 확인하세요.');
   fs.writeFileSync(out, html);
   process.exit(0);
 }
