@@ -1,0 +1,9 @@
+{
+  "name": "italia-trip-memo",
+  "private": true,
+  "description": "여행 앱 장소별 메모 동기화 서버",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "pg": "^8.13.1" }
+}
