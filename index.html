@@ -421,21 +421,54 @@ body::before,body::after{display:none!important}
   body.shell-locked .lock-error{color:#f04452;font-size:13px;margin-top:10px;display:none;}
   body.shell-locked .lock-error.show{display:block;}
 </style>
+<style>
+/* 잠금 화면: 여행지 사진 위 리퀴드 글래스 */
+body.shell-locked{background:#1b1d24!important}
+.lk{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;justify-content:space-between;padding:max(env(safe-area-inset-top),24px) 18px calc(18px + env(safe-area-inset-bottom));color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo",sans-serif;background:#1b1d24;overflow:hidden;-webkit-font-smoothing:antialiased}
+.lk-bg{position:absolute;inset:-24px;background:url(assets/img/p33.jpg) 50% 28%/cover no-repeat;transform:scale(1.04)}
+.lk-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,20,.42) 0%,rgba(12,14,20,.08) 32%,rgba(12,14,20,.1) 55%,rgba(12,14,20,.6) 100%)}
+.lk-top{position:relative;text-align:center;margin-top:8vh;text-shadow:0 2px 18px rgba(0,0,0,.28)}
+.lk-date{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;opacity:.92;font-variant-numeric:tabular-nums}
+.lk-title{margin:6px 0 0;font-size:46px;font-weight:800;letter-spacing:-.045em;line-height:1.04}
+.lk-sub{margin:8px 0 0;font-size:16px;font-weight:600;opacity:.88}
+.lk-panel{position:relative;width:100%;max-width:420px;margin:0 auto;padding:18px 16px 16px;border-radius:34px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.28);animation:lkUp .5s cubic-bezier(.2,.8,.2,1) both}
+.lk-label{display:block;margin:0 6px 12px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.95);letter-spacing:-.01em}
+.lk-field{display:flex;align-items:center;gap:10px;height:58px;padding:0 7px 0 18px;border-radius:29px;background:rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(0,0,0,.14);transition:box-shadow .2s}
+.lk-field:focus-within{box-shadow:inset 0 1px 0 #fff,0 0 0 3px rgba(10,132,255,.55),0 6px 18px rgba(0,0,0,.14)}
+.lk-field svg{flex:none;color:#8a8f98}
+.lk-input{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;outline:none;font-family:inherit;font-size:17px;font-weight:600;color:#111318;letter-spacing:.06em}
+.lk-input:focus,.lk-input:focus-visible{outline:none!important;box-shadow:none!important;border:0!important;background:none!important}
+.lk-input::placeholder{color:#9aa1aa;font-weight:500;letter-spacing:0}
+.lk-btn{flex:none;height:44px;min-width:72px;padding:0 18px;border:1px solid rgba(255,255,255,.3);border-radius:22px;background:linear-gradient(180deg,#309cff,#0a7af5);color:#fff;font-family:inherit;font-size:15.5px;font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(10,132,255,.35);cursor:pointer;transition:transform .15s,opacity .2s}
+.lk-btn:active{transform:scale(.96)}
+.lk-btn:disabled{opacity:.75}
+.lk-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lk-err{display:none;margin:12px 8px 2px;font-size:14px;font-weight:600;color:#fff}
+.lk-err::before{content:'';display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#ff453a;vertical-align:2px}
+.lk-err.show{display:block;animation:lkShake .32s ease}
+@keyframes lkUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes lkShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.lk-panel,.lk-err.show{animation:none}}
+@media (min-height:700px){.lk-top{margin-top:12vh}}
+</style>
 </head>
 <body class="shell-locked">
-  <div id="lockOverlay" class="lock-overlay">
-    <div class="lock-card">
-      <div class="lock-icon-wrap">
-        <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.2" fill="none"><rect x="3" y="11" width="18" height="11" rx="3" ry="3"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-      </div>
-      <h2 class="lock-title">로마 &amp; 피렌체 7박 8일</h2>
-      <p class="lock-desc">비밀번호를 입력해 일정을 확인하세요</p>
-      <form class="lock-form" id="lockForm" onsubmit="event.preventDefault(); verifyLockPassword();">
-        <input type="password" id="lockPasswordInput" class="lock-input" placeholder="••••••••" maxlength="32" autocomplete="current-password" autocapitalize="off" spellcheck="false">
-        <button type="submit" class="lock-btn" id="lockBtn">일정 열기</button>
-        <div id="lockErrorMsg" class="lock-error">비밀번호가 올바르지 않습니다</div>
-      </form>
+  <div id="lockOverlay" class="lk">
+    <div class="lk-bg" aria-hidden="true"></div>
+    <div class="lk-top">
+      <p class="lk-date">2027. 3. 6 – 3. 14</p>
+      <h1 class="lk-title">로마 &amp; 피렌체</h1>
+      <p class="lk-sub">7박 8일</p>
     </div>
+    <form class="lk-panel" id="lockForm" onsubmit="event.preventDefault(); verifyLockPassword();">
+      <label class="lk-label" for="lockPasswordInput">비밀번호를 넣으면 일정이 열려요</label>
+      <div class="lk-field">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="password" id="lockPasswordInput" class="lk-input" placeholder="비밀번호" maxlength="32" autocomplete="current-password" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button type="submit" class="lk-btn" id="lockBtn">열기</button>
+      </div>
+      <div id="lockErrorMsg" class="lk-err" role="alert">비밀번호가 올바르지 않습니다</div>
+    </form>
   </div>
   <script>
   (function () {
@@ -478,7 +511,7 @@ body::before,body::after{display:none!important}
       if (!pw) return;
       if (err) err.classList.remove('show');
       if (!supported()) { showError('최신 브라우저의 보안 연결(https)에서 열어주세요'); return; }
-      busy = true; setBtn(false, '여는 중…');
+      busy = true; setBtn(false, '여는 중');
       try {
         var key = await deriveKey(pw);
         var html = await decryptWith(key);
@@ -486,8 +519,8 @@ body::before,body::after{display:none!important}
         ss(function (s) { s.removeItem('italy_unlock_pw'); s.setItem(KEY_SLOT, SALT + ':' + b64e(raw)); });
         render(html);
       } catch (e) {
-        showError('비밀번호가 올바르지 않습니다');
-        busy = false; setBtn(true, '일정 열기');
+        showError('비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+        busy = false; setBtn(true, '열기');
         if (input) { input.value = ''; input.focus(); }
       }
     };
