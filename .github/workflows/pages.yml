@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deploy_try.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,5 +37,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      - id: deploy_try
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # GitHub Pages가 가끔 "try again later"로 실패해서 한 번 더 시도
+      - if: steps.deploy_try.outcome == 'failure'
+        run: sleep 30
       - id: deployment
+        if: steps.deploy_try.outcome == 'failure'
         uses: actions/deploy-pages@v4
